@@ -3,19 +3,29 @@ using UnityEngine;
 public class NewBehaviourScript : MonoBehaviour
 {
 
-    public Vector3 rotation = new Vector3(0, 40, 0);
+    public float xRotate, yRotate, zRotate;
+    private Vector3 scale = new Vector3(1.5f, 1.5f, 1.5f);
 
-    private GameObject cube;
+    public Vector3 scaleChange = new Vector3(0.05f, 0.05f, 0.05f);
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         print("start");
+        xRotate = 65;
+        yRotate = 25;
+        zRotate = 35;
+
+
+        
     }
 
     // Update is called once per frame
     void Update()
     {
-        transform.Rotate(rotation * Time.deltaTime);
+        transform.Rotate(xRotate * Time.deltaTime, yRotate * Time.deltaTime, zRotate * Time.deltaTime);
+        transform.localScale += scaleChange;
+
         
     }
 }
